@@ -12,7 +12,8 @@ public import Mathlib.Analysis.Complex.Order
 /-!
 # The enumerators of a code: `K B_d ≥ A_d ≥ 0`
 
-Rains, Theorems 2 and 16: if `P` is the orthogonal projector onto a quantum code of dimension
+Rains, Theorem 16, summed over the supports of each weight `d` (the form of his Theorem 2, which
+is the qubit case): if `P` is the orthogonal projector onto a quantum code of dimension
 `K = tr P`, then `K B_d(P, P) ≥ A_d(P, P) ≥ 0` for every `d`. The inequalities are in the
 partial order of `ℂ` (`ComplexOrder`), so they also say that both enumerators are real.
 
@@ -100,7 +101,7 @@ lemma term_bounds (P E : Matrix ι ι ℂ) (hP : IsStarProjection P) :
 
 variable {D n : ℕ} [NeZero D]
 
-/-- **Rains, Theorem 16.** For the orthogonal projector `P` onto a quantum code of dimension
+/-- **Rains, Theorem 16**, summed over the supports of weight `d`. For the orthogonal projector `P` onto a quantum code of dimension
 `K = tr P`, `0 ≤ A_d(P, P) ≤ K B_d(P, P)` for every `d`, in the order of `ℂ`. -/
 theorem enumA_nonneg_and_le (P : Matrix (Config D n) (Config D n) ℂ) (hP : IsStarProjection P)
     (d : ℕ) : 0 ≤ enumA P P d ∧ enumA P P d ≤ P.trace * enumB P P d := by

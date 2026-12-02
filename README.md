@@ -10,8 +10,9 @@ with A(x, y) = Σ_d A_d x^{n−d} y^d and likewise B(x, y). The proof gives:
 
 - **`quantum_macwilliams`** (Rains, Theorem 18): A(x, y) = B((x + (D² − 1)y)/D, (x − y)/D), for all complex x and y.
 - **`quantum_macwilliams_inverse`**: Dⁿ B(x, y) = A(x + (D² − 1)y, x − y).
-- **`enumA_nonneg_and_le`** (Rains, Theorems 2 and 16): for the orthogonal projector P onto a code of dimension K = tr P, 0 ≤ A_d(P, P) ≤ K B_d(P, P) for every d. The order is Mathlib's order on ℂ, so this also says both enumerators are real.
+- **`enumA_nonneg_and_le`** (Rains, Theorem 16, summed over the supports of each weight d): for the orthogonal projector P onto a code of dimension K = tr P, 0 ≤ A_d(P, P) ≤ K B_d(P, P) for every d. The order is Mathlib's order on ℂ, so this also says both enumerators are real.
 - **`qubit_macwilliams`** (Rains, Theorem 7): for qubits with the 4ⁿ Pauli strings, A(x, y) = B((x + 3y)/2, (x − y)/2). The Pauli strings are Hermitian, so here A_d = Σ tr(E M₁) tr(E M₂) and B_d = Σ tr(E M₁ E M₂).
+- **`pauliEnumA_nonneg_and_le`** (Rains, Theorem 2): the same inequality for qubits, with the Pauli enumerators.
 - **`qubit_macwilliams_inverse`**: 2ⁿ B(x, y) = A(x + 3y, x − y), for the Pauli enumerators.
 - **`shor_laflamme`** (Shor–Laflamme, eq. (6)): with their normalised enumerators A_d / (tr O₁ tr O₂) and B_d / tr(O₁O₂), written as polynomials A(z) and B(z), B(z) = (tr O₁ tr O₂ / (2ⁿ tr(O₁O₂))) (1 + 3z)ⁿ A((1 − z)/(1 + 3z)), when the normalisations are nonzero and 1 + 3z ≠ 0.
 
@@ -22,10 +23,10 @@ Shor and Laflamme proved the qubit identity in 1997, and Rains gave the general 
 - P. W. Shor and R. Laflamme, "Quantum analog of the MacWilliams identities for classical coding theory", *Phys. Rev. Lett.* 78 (1997) 1600–1602, [doi:10.1103/PhysRevLett.78.1600](https://doi.org/10.1103/PhysRevLett.78.1600), [arXiv:quant-ph/9610040](https://arxiv.org/abs/quant-ph/9610040).
 - E. M. Rains, "Quantum weight enumerators", *IEEE Trans. Inf. Theory* 44 (1998) 1388–1394, [doi:10.1109/18.681316](https://doi.org/10.1109/18.681316), [arXiv:quant-ph/9612015](https://arxiv.org/abs/quant-ph/9612015).
 
-I read both from their arXiv sources. Two notes:
+I read both from their arXiv sources, and the section and theorem numbers here are those of the arXiv version of Rains' paper (v1): A and B are defined in its Section 1, and Theorems 16 to 18 are in Section 3. Two notes:
 
 - Rains states Theorem 18 for the enumerators "associated with a quantum code", but his proof uses nothing about the code. Theorem 7 is stated for any two operators, and so is the Lean statement here.
-- The worked two-qubit example in Shor and Laflamme has misprints: the coefficient printed as −2·2ⁿ should be +2·2ⁿ, and the prefactor of their eq. (9) doesn't match the 2ⁿ of eq. (14). Neither affects their eq. (6), which is what `shor_laflamme` states.
+- The worked two-qubit example in Shor and Laflamme has misprints: α₁₁, printed −2·2ⁿ, should be +2·2ⁿ, and α₁₂, printed 2ⁿ, should be −2·2ⁿ (their eqs. (11)–(13) and the general formula, eq. (14), are right); and the prefactor of their eq. (9) doesn't match the 2ⁿ of eq. (14). None of this affects their eq. (6), which is what `shor_laflamme` states.
 
 ## Other formal work
 
@@ -45,19 +46,21 @@ No partial traces are needed. Weight each error by w(E) = x^{n − wt E} y^{wt E
 1. **One qudit** (`sum_site_kernel`, `QuantumMacWilliams/Identity.lean`). The Weyl operators form a complete basis: Σ_{a,b} (XᵃZᵇ)_{uv} conj((XᵃZᵇ)_{qp}) = D δ_{uq} δ_{vp}, a character sum over ZMod D. So Σ_{a,b} w (XᵃZᵇ)_{uv} conj((XᵃZᵇ)_{qp}) = (x − y) δ_{uv} δ_{qp} + D y δ_{uq} δ_{vp}.
 2. **All qudits** (`sum_kernel`). The sum over all errors factorises over the qudits, so the n-qudit kernel is the product of the one-qudit kernels.
 3. **Contract** (`polyA_eq_contraction`, `polyB_eq_contraction`). Expanding the traces gives A(x, y) = G(x − y, Dy) and B(x, y) = G(Dy, x − y) for one and the same contraction G(α, β). The substitution in the theorem turns (Dy', x' − y') into (x − y, Dy). G is homogeneous of degree n, which gives the inverse form.
-4. **The code inequality** (`QuantumMacWilliams/Bounds.lean`). This is the Cauchy–Schwarz argument of Shor and Laflamme, error by error. With R = P E† P, tr(E† P) is the conjugate of tr(E P) and equals tr(P† R), tr(E P E† P) = tr(R† R), and tr P = tr(P† P), so |tr(E P)|² ≤ tr P · tr(E P E† P). It uses nothing about the Weyl operators.
-5. **Qubits** (`QuantumMacWilliams/Pauli.lean`). Each Pauli string is a Weyl operator times a phase (Y = iXZ), and the phases cancel in both enumerators. So the qubit identities are the case D = 2, and eq. (6) of Shor and Laflamme follows from the inverse form by algebra.
+4. **The code inequality** (`QuantumMacWilliams/Bounds.lean`; the qubit form, `pauliEnumA_nonneg_and_le`, is in `Pauli.lean`). This is the Cauchy–Schwarz argument of Shor and Laflamme, error by error. With R = P E† P, tr(E† P) is the conjugate of tr(E P) and equals tr(P† R), tr(E P E† P) = tr(R† R), and tr P = tr(P† P), so |tr(E P)|² ≤ tr P · tr(E P E† P). It uses nothing about the Weyl operators.
+5. **Qubits** (`QuantumMacWilliams/Pauli.lean`). Each Pauli string is a Weyl operator times a phase (Y = iXZ), and the phases cancel in both enumerators, so the Pauli enumerators equal the Weyl ones with D = 2, coefficient by coefficient. So the qubit results are the case D = 2, and eq. (6) of Shor and Laflamme follows from the inverse form by algebra.
 
-`checks/numerical_check.py` is a separate floating-point check of the same identities, on random operators for D = 2 to 5. It isn't part of the proof.
+`checks/numerical_check.py` is a separate floating-point check of the same identities, on random operators for D = 2 to 5. It also checks numerically that Rains' basis-free definitions, by partial traces, agree with the sums over errors used here; that agreement isn't proved in Lean. The script isn't part of the proof.
 
 ## Files
 
-- `Challenge.lean` states the six theorems, ending in `sorry`. It imports only Mathlib, and a plain `lake build` prints its six `sorry` warnings, as expected.
+- `Challenge.lean` states the seven theorems, ending in `sorry`. It imports only Mathlib, and a plain `lake build` prints its seven `sorry` warnings, as expected.
 - `QuantumMacWilliams/Defs.lean`: the definitions, as in `Challenge.lean`, with the same imports.
 - `QuantumMacWilliams/Identity.lean`: `quantum_macwilliams` and `quantum_macwilliams_inverse`.
 - `QuantumMacWilliams/Bounds.lean`: `enumA_nonneg_and_le`.
-- `QuantumMacWilliams/Pauli.lean`: `qubit_macwilliams`, `qubit_macwilliams_inverse` and `shor_laflamme`. `Solution.lean` re-exports all six.
-- `audit/Axioms.lean` checks that each theorem uses only `propext`, `Classical.choice` and `Quot.sound`. `audit/Control.lean` checks the definitions directly: the label-0 error is the identity, A₀ = tr M₁ tr M₂ and B₀ = tr(M₁M₂), and for D = 2 the Weyl labels give X and Z, with Y = iXZ.
+- `QuantumMacWilliams/Pauli.lean`: `qubit_macwilliams`, `pauliEnumA_nonneg_and_le`, `qubit_macwilliams_inverse` and `shor_laflamme`. `Solution.lean` re-exports all seven.
+- `audit/Axioms.lean` checks that each theorem uses only `propext`, `Classical.choice` and `Quot.sound`. `audit/Control.lean` checks the definitions directly: the label-0 error is the identity, A₀ = tr M₁ tr M₂ and B₀ = tr(M₁M₂), for D = 2 the Weyl labels give X and Z, with Y = iXZ, and an error on one qudit has weight 1.
+- `comparator.json` configures Lean's comparator, which checks that `Solution` proves exactly the statements of `Challenge`; `scripts/verify-comparator.sh` runs it, and `.github/workflows/` holds CI and the Palomar preflight.
+- `checks/numerical_check.py`: the floating-point check above.
 
 ## Building
 

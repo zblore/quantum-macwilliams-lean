@@ -15,7 +15,7 @@ public import Mathlib.Analysis.Complex.Order
 # The quantum MacWilliams identity: the statements
 
 E. M. Rains, "Quantum weight enumerators", *IEEE Trans. Inf. Theory* 44 (1998) 1388–1394,
-arXiv:quant-ph/9612015, and P. W. Shor and R. Laflamme, "Quantum analog of the MacWilliams
+arXiv:quant-ph/9612015 (theorem numbers of the arXiv version, v1), and P. W. Shor and R. Laflamme, "Quantum analog of the MacWilliams
 identities for classical coding theory", *Phys. Rev. Lett.* 78 (1997) 1600–1602,
 arXiv:quant-ph/9610040.
 
@@ -31,12 +31,15 @@ with `A(x, y) = Σ_d A_d x^{n-d} y^d` and likewise `B(x, y)`. The statements:
 * `quantum_macwilliams` (Rains, Theorem 18): `A(x, y) = B((x + (D² − 1) y)/D, (x − y)/D)` for
   all complex `x`, `y`;
 * `quantum_macwilliams_inverse`: `Dⁿ B(x, y) = A(x + (D² − 1) y, x − y)`;
-* `enumA_nonneg_and_le` (Rains, Theorems 2 and 16): for the orthogonal projector `P` onto a code
+* `enumA_nonneg_and_le` (Rains, Theorem 16, summed over the supports of weight `d`): for the
+  orthogonal projector `P` onto a code
   of dimension `K = tr P`, `0 ≤ A_d(P, P) ≤ K B_d(P, P)` for every `d`. The order is Mathlib's
   `ComplexOrder`, so this also says both enumerators are real;
 * `qubit_macwilliams` (Rains, Theorem 7): for qubits with the `4ⁿ` Pauli strings, which are
   Hermitian, `A_d = Σ tr(E M₁) tr(E M₂)`, `B_d = Σ tr(E M₁ E M₂)`, and
   `A(x, y) = B((x + 3y)/2, (x − y)/2)`;
+* `pauliEnumA_nonneg_and_le` (Rains, Theorem 2): the same inequality for qubits, with the Pauli
+  enumerators;
 * `qubit_macwilliams_inverse`: `2ⁿ B(x, y) = A(x + 3y, x − y)` for the Pauli enumerators;
 * `shor_laflamme` (Shor–Laflamme, eq. (6)): with their normalised enumerators
   `A_d / (tr O₁ tr O₂)` and `B_d / tr(O₁ O₂)` as polynomials `A(z)`, `B(z)` in one variable,
@@ -156,7 +159,7 @@ theorem quantum_macwilliams_inverse (M₁ M₂ : Matrix (Config D n) (Config D n
     (D : ℂ) ^ n * polyB M₁ M₂ x y = polyA M₁ M₂ (x + ((D : ℂ) ^ 2 - 1) * y) (x - y) := by
   sorry
 
-/-- **Rains, Theorem 16.** For the orthogonal projector `P` onto a quantum code of dimension
+/-- **Rains, Theorem 16**, summed over the supports of weight `d`. For the orthogonal projector `P` onto a quantum code of dimension
 `K = tr P`, `0 ≤ A_d(P, P) ≤ K B_d(P, P)` for every `d`, in the order of `ℂ`. -/
 theorem enumA_nonneg_and_le (P : Matrix (Config D n) (Config D n) ℂ) (hP : IsStarProjection P)
     (d : ℕ) : 0 ≤ enumA P P d ∧ enumA P P d ≤ P.trace * enumB P P d := by
@@ -166,6 +169,14 @@ theorem enumA_nonneg_and_le (P : Matrix (Config D n) (Config D n) ℂ) (hP : IsS
 `A(x, y) = B((x + 3y)/2, (x − y)/2)`, with the Pauli enumerators. -/
 theorem qubit_macwilliams (M₁ M₂ : Matrix (Config 2 n) (Config 2 n) ℂ) (x y : ℂ) :
     pauliPolyA M₁ M₂ x y = pauliPolyB M₁ M₂ ((x + 3 * y) / 2) ((x - y) / 2) := by
+  sorry
+
+/-- **Rains, Theorem 2.** For the orthogonal projector `P` onto an `n`-qubit code of dimension
+`K = tr P`, `0 ≤ A_d(P, P) ≤ K B_d(P, P)` for every `d`, with the Pauli enumerators, in the order
+of `ℂ`. -/
+theorem pauliEnumA_nonneg_and_le (P : Matrix (Config 2 n) (Config 2 n) ℂ)
+    (hP : IsStarProjection P) (d : ℕ) :
+    0 ≤ pauliEnumA P P d ∧ pauliEnumA P P d ≤ P.trace * pauliEnumB P P d := by
   sorry
 
 /-- The inverse qubit form: `2ⁿ B(x, y) = A(x + 3y, x − y)`. -/

@@ -5,13 +5,13 @@ Authors: Zayn Blore
 -/
 module
 
-public import QuantumMacWilliams.Identity
+public import QuantumMacWilliams.Bounds
 
 /-!
 # Qubits: the Pauli form and the identity of Shor and Laflamme
 
 For qubits the usual error basis is the `4ⁿ` Pauli strings, built from `I`, `X`, `Y`, `Z`. These
-are Hermitian, so Rains' enumerators read (Rains, Section 2)
+are Hermitian, so Rains' enumerators read (Rains, Section 1; numbering of arXiv:quant-ph/9612015v1)
 
   `A_d(M₁, M₂) = Σ_{wt E = d} tr(E M₁) tr(E M₂)`,  `B_d(M₁, M₂) = Σ_{wt E = d} tr(E M₁ E M₂)`,
 
@@ -28,6 +28,7 @@ theory", *Phys. Rev. Lett.* 78 (1997) 1600, arXiv:quant-ph/9610040, normalise th
 @[expose] public section
 
 open Matrix Finset Complex
+open scoped ComplexOrder
 
 namespace QuantumMacWilliams
 
@@ -114,28 +115,31 @@ lemma pauli_terms (s : Fin n → Fin 4) (M₁ M₂ : Matrix (Config 2 n) (Config
     simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul]
     rw [← mul_assoc, mul_comm (star c) c, hc, one_mul]
 
-/-- The Pauli enumerator polynomials equal the Weyl ones with `D = 2`. -/
-lemma pauliPolyA_eq (M₁ M₂ : Matrix (Config 2 n) (Config 2 n) ℂ) (x y : ℂ) :
-    pauliPolyA M₁ M₂ x y = polyA M₁ M₂ x y := by
-  simp only [pauliPolyA, polyA, pauliEnumA, enumA]
-  refine Finset.sum_congr rfl fun d _ => ?_
-  congr 2
+/-- The Pauli enumerators equal the Weyl ones with `D = 2`, coefficient by coefficient. -/
+lemma pauliEnumA_eq (M₁ M₂ : Matrix (Config 2 n) (Config 2 n) ℂ) (d : ℕ) :
+    pauliEnumA M₁ M₂ d = enumA M₁ M₂ d := by
   refine Finset.sum_equiv (Equiv.arrowCongr (Equiv.refl _) pauliEquiv) ?_ ?_
   · intro s
     simp [pauliWeight_eq, pauliEquiv, Equiv.arrowCongr, Function.comp_def]
   · intro s _
     exact (pauli_terms s M₁ M₂).1
 
-lemma pauliPolyB_eq (M₁ M₂ : Matrix (Config 2 n) (Config 2 n) ℂ) (x y : ℂ) :
-    pauliPolyB M₁ M₂ x y = polyB M₁ M₂ x y := by
-  simp only [pauliPolyB, polyB, pauliEnumB, enumB]
-  refine Finset.sum_congr rfl fun d _ => ?_
-  congr 2
+lemma pauliEnumB_eq (M₁ M₂ : Matrix (Config 2 n) (Config 2 n) ℂ) (d : ℕ) :
+    pauliEnumB M₁ M₂ d = enumB M₁ M₂ d := by
   refine Finset.sum_equiv (Equiv.arrowCongr (Equiv.refl _) pauliEquiv) ?_ ?_
   · intro s
     simp [pauliWeight_eq, pauliEquiv, Equiv.arrowCongr, Function.comp_def]
   · intro s _
     exact (pauli_terms s M₁ M₂).2
+
+/-- The Pauli enumerator polynomials equal the Weyl ones with `D = 2`. -/
+lemma pauliPolyA_eq (M₁ M₂ : Matrix (Config 2 n) (Config 2 n) ℂ) (x y : ℂ) :
+    pauliPolyA M₁ M₂ x y = polyA M₁ M₂ x y := by
+  simp only [pauliPolyA, polyA, pauliEnumA_eq]
+
+lemma pauliPolyB_eq (M₁ M₂ : Matrix (Config 2 n) (Config 2 n) ℂ) (x y : ℂ) :
+    pauliPolyB M₁ M₂ x y = polyB M₁ M₂ x y := by
+  simp only [pauliPolyB, polyB, pauliEnumB_eq]
 
 /-! ### The qubit identities -/
 
@@ -145,6 +149,15 @@ theorem qubit_macwilliams (M₁ M₂ : Matrix (Config 2 n) (Config 2 n) ℂ) (x 
     pauliPolyA M₁ M₂ x y = pauliPolyB M₁ M₂ ((x + 3 * y) / 2) ((x - y) / 2) := by
   rw [pauliPolyA_eq, pauliPolyB_eq, quantum_macwilliams]
   norm_num
+
+/-- **Rains, Theorem 2.** For the orthogonal projector `P` onto an `n`-qubit code of dimension
+`K = tr P`, `0 ≤ A_d(P, P) ≤ K B_d(P, P)` for every `d`, with the Pauli enumerators, in the order
+of `ℂ`. -/
+theorem pauliEnumA_nonneg_and_le (P : Matrix (Config 2 n) (Config 2 n) ℂ)
+    (hP : IsStarProjection P) (d : ℕ) :
+    0 ≤ pauliEnumA P P d ∧ pauliEnumA P P d ≤ P.trace * pauliEnumB P P d := by
+  rw [pauliEnumA_eq, pauliEnumB_eq]
+  exact enumA_nonneg_and_le P hP d
 
 /-- The inverse qubit form: `2ⁿ B(x, y) = A(x + 3y, x − y)`. -/
 theorem qubit_macwilliams_inverse (M₁ M₂ : Matrix (Config 2 n) (Config 2 n) ℂ) (x y : ℂ) :

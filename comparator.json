@@ -6,6 +6,7 @@
     "QuantumMacWilliams.quantum_macwilliams_inverse",
     "QuantumMacWilliams.enumA_nonneg_and_le",
     "QuantumMacWilliams.qubit_macwilliams",
+    "QuantumMacWilliams.pauliEnumA_nonneg_and_le",
     "QuantumMacWilliams.qubit_macwilliams_inverse",
     "QuantumMacWilliams.shor_laflamme"
   ],

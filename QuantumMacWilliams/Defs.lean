@@ -15,8 +15,8 @@ public import Mathlib.Analysis.Complex.Order
 # Definitions: Weyl errors and the quantum weight enumerators
 
 The setting of E. M. Rains, "Quantum weight enumerators", *IEEE Trans. Inf. Theory* 44 (1998)
-1388–1394, arXiv:quant-ph/9612015, Sections 2 and 6, with the Weyl operators `XᵃZᵇ` as the
-orthogonal error basis.
+1388–1394, arXiv:quant-ph/9612015, Sections 1 and 3 (section and theorem numbers here are those
+of the arXiv version, v1), with the Weyl operators `XᵃZᵇ` as the orthogonal error basis.
 
 The system is `n` qudits of local dimension `D`. The computational basis is labelled by
 `Fin n → ZMod D`, and operators are complex matrices indexed by it. An error is a tensor product
