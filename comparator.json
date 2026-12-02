@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuantumMacWilliams.quantum_macwilliams",
+    "QuantumMacWilliams.quantum_macwilliams_inverse",
+    "QuantumMacWilliams.enumA_nonneg_and_le",
+    "QuantumMacWilliams.qubit_macwilliams",
+    "QuantumMacWilliams.qubit_macwilliams_inverse",
+    "QuantumMacWilliams.shor_laflamme"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
