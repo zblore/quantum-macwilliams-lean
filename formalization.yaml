@@ -40,9 +40,9 @@ sources:
     location: >-
       IEEE Transactions on Information Theory 44 (1998), no. 4, 1388-1394; arXiv:quant-ph/9612015,
       read from the arXiv source; section and theorem numbers are those of the arXiv version (v1).
-      Section 1 (definitions of A and B for any two operators; Theorem 2, K B_i >= A_i >= 0 for
-      qubit codes), Section 2 (Theorem 7, qubits), Section 3 (Theorem 16, K B_S >= A_S >= 0 for
-      each support S; Theorem 18, local dimension D).
+      Section 1 (the qubit A and B for any two operators; Theorem 2, K B_i >= A_i >= 0 for qubit
+      codes), Section 2 (Theorem 7, qubits), Section 3 (Theorem 16, K B_S >= A_S >= 0 for
+      each support S; the general A_S and B_S; Theorem 18, local dimension D).
     relationship: "formalizes"
     note: >-
       Rains defines the enumerators basis-free, through partial traces; with the Weyl operators
@@ -124,12 +124,13 @@ fidelity:
     kept for fidelity. The code inequality is Rains' Theorem 16 summed over the supports of each
     weight d, not the statement for each support S. Rains' basis-free (partial-trace)
     definitions are not formalized; their agreement with the sums over errors is checked only
-    numerically, in checks/numerical_check.py.
+    numerically, through his Theorems 4 and 15, in checks/numerical_check.py.
 
 review:
-  status: "self-assessed"
+  status: "agent-reviewed"
   reviewers:
     - "Zayn Blore"
+    - "Claude Opus 5.5 (AI-model review commissioned by the author, 2 December 2026; review of the fixes, 2 December 2026)"
   notes: >-
     The proof development has no sorry, admit or native_decide; the sorries in Challenge.lean
     are Comparator's placeholders. audit/Axioms.lean enforces with #guard_msgs that all seven
@@ -137,7 +138,20 @@ review:
     definitions directly, without the theorems. Lake's comparator was run locally on Windows,
     unsandboxed (--inadvisably-no-sandbox, with explicit paths to the nanoda and con-ron
     binaries): the statements match and con-ron, nanoda and Lean's kernel accept the proof. An
-    unsandboxed run is not the trusted check; Palomar's own sandboxed run is authoritative.
+    unsandboxed run is not the trusted check; Palomar's own sandboxed run is authoritative. An
+    AI model reviewed commit 2ff9316 on 2 December 2026, with the arXiv sources of both papers:
+    it rebuilt the project, ran both audits, found the definitions in Challenge.lean
+    byte-identical to QuantumMacWilliams/Defs.lean, printed every statement and definition fully
+    elaborated (pp.all) from Challenge and from Solution and found them identical, checked the
+    definitions and statements against both papers, and found no blocker. Its findings were
+    fixed: Rains' section numbers were wrong (the arXiv version has Sections 1 to 5) and are now
+    given as those of arXiv v1; a second misprint in Shor and Laflamme's worked example
+    (alpha_12) is now stated; Rains' Theorem 2 for qubits was added as its own theorem,
+    pauliEnumA_nonneg_and_le; the code inequality is described as Theorem 16 summed over
+    supports; the redundant hypothesis of shor_laflamme is documented; and wording and file-list
+    fixes. The same model reviewed those fixes (commit e806a71), repeating the build, audits and
+    pp.all comparison for all seven theorems, and found no blocker; its three optional wording
+    and line-length points were then applied. The reviews are not published.
 
 alignment:
   namespace: "QuantumMacWilliams"

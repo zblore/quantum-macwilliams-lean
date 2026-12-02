@@ -15,9 +15,9 @@ public import Mathlib.Analysis.Complex.Order
 # The quantum MacWilliams identity: the statements
 
 E. M. Rains, "Quantum weight enumerators", *IEEE Trans. Inf. Theory* 44 (1998) 1388–1394,
-arXiv:quant-ph/9612015 (theorem numbers of the arXiv version, v1), and P. W. Shor and R. Laflamme, "Quantum analog of the MacWilliams
-identities for classical coding theory", *Phys. Rev. Lett.* 78 (1997) 1600–1602,
-arXiv:quant-ph/9610040.
+arXiv:quant-ph/9612015 (theorem numbers of the arXiv version, v1), and P. W. Shor and
+R. Laflamme, "Quantum analog of the MacWilliams identities for classical coding theory",
+*Phys. Rev. Lett.* 78 (1997) 1600–1602, arXiv:quant-ph/9610040.
 
 The system is `n` qudits of local dimension `D`, with basis labels `Fin n → ZMod D`. The errors
 are the `D²ⁿ` Weyl operators `E = X^{a₁}Z^{b₁} ⊗ ⋯ ⊗ X^{aₙ}Z^{bₙ}`; the weight of `E` is the
@@ -159,8 +159,9 @@ theorem quantum_macwilliams_inverse (M₁ M₂ : Matrix (Config D n) (Config D n
     (D : ℂ) ^ n * polyB M₁ M₂ x y = polyA M₁ M₂ (x + ((D : ℂ) ^ 2 - 1) * y) (x - y) := by
   sorry
 
-/-- **Rains, Theorem 16**, summed over the supports of weight `d`. For the orthogonal projector `P` onto a quantum code of dimension
-`K = tr P`, `0 ≤ A_d(P, P) ≤ K B_d(P, P)` for every `d`, in the order of `ℂ`. -/
+/-- **Rains, Theorem 16**, summed over the supports of weight `d`. For the orthogonal projector
+`P` onto a quantum code of dimension `K = tr P`, `0 ≤ A_d(P, P) ≤ K B_d(P, P)` for every `d`,
+in the order of `ℂ`. -/
 theorem enumA_nonneg_and_le (P : Matrix (Config D n) (Config D n) ℂ) (hP : IsStarProjection P)
     (d : ℕ) : 0 ≤ enumA P P d ∧ enumA P P d ≤ P.trace * enumB P P d := by
   sorry

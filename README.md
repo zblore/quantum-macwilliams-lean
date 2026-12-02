@@ -23,7 +23,7 @@ Shor and Laflamme proved the qubit identity in 1997, and Rains gave the general 
 - P. W. Shor and R. Laflamme, "Quantum analog of the MacWilliams identities for classical coding theory", *Phys. Rev. Lett.* 78 (1997) 1600–1602, [doi:10.1103/PhysRevLett.78.1600](https://doi.org/10.1103/PhysRevLett.78.1600), [arXiv:quant-ph/9610040](https://arxiv.org/abs/quant-ph/9610040).
 - E. M. Rains, "Quantum weight enumerators", *IEEE Trans. Inf. Theory* 44 (1998) 1388–1394, [doi:10.1109/18.681316](https://doi.org/10.1109/18.681316), [arXiv:quant-ph/9612015](https://arxiv.org/abs/quant-ph/9612015).
 
-I read both from their arXiv sources, and the section and theorem numbers here are those of the arXiv version of Rains' paper (v1): A and B are defined in its Section 1, and Theorems 16 to 18 are in Section 3. Two notes:
+I read both from their arXiv sources, and the section and theorem numbers here are those of the arXiv version of Rains' paper (v1): the qubit A and B are defined in its Section 1, the general ones (for any local dimension) in Section 3, and Theorems 16 to 18 are in Section 3. Two notes:
 
 - Rains states Theorem 18 for the enumerators "associated with a quantum code", but his proof uses nothing about the code. Theorem 7 is stated for any two operators, and so is the Lean statement here.
 - The worked two-qubit example in Shor and Laflamme has misprints: α₁₁, printed −2·2ⁿ, should be +2·2ⁿ, and α₁₂, printed 2ⁿ, should be −2·2ⁿ (their eqs. (11)–(13) and the general formula, eq. (14), are right); and the prefactor of their eq. (9) doesn't match the 2ⁿ of eq. (14). None of this affects their eq. (6), which is what `shor_laflamme` states.
@@ -49,7 +49,7 @@ No partial traces are needed. Weight each error by w(E) = x^{n − wt E} y^{wt E
 4. **The code inequality** (`QuantumMacWilliams/Bounds.lean`; the qubit form, `pauliEnumA_nonneg_and_le`, is in `Pauli.lean`). This is the Cauchy–Schwarz argument of Shor and Laflamme, error by error. With R = P E† P, tr(E† P) is the conjugate of tr(E P) and equals tr(P† R), tr(E P E† P) = tr(R† R), and tr P = tr(P† P), so |tr(E P)|² ≤ tr P · tr(E P E† P). It uses nothing about the Weyl operators.
 5. **Qubits** (`QuantumMacWilliams/Pauli.lean`). Each Pauli string is a Weyl operator times a phase (Y = iXZ), and the phases cancel in both enumerators, so the Pauli enumerators equal the Weyl ones with D = 2, coefficient by coefficient. So the qubit results are the case D = 2, and eq. (6) of Shor and Laflamme follows from the inverse form by algebra.
 
-`checks/numerical_check.py` is a separate floating-point check of the same identities, on random operators for D = 2 to 5. It also checks numerically that Rains' basis-free definitions, by partial traces, agree with the sums over errors used here; that agreement isn't proved in Lean. The script isn't part of the proof.
+`checks/numerical_check.py` is a separate floating-point check of the same identities, on random operators for D = 2 to 5. It also checks numerically that Rains' basis-free enumerators, by partial traces, agree with the sums over errors used here, through his Theorems 4 and 15; that agreement isn't proved in Lean. The script isn't part of the proof.
 
 ## Files
 

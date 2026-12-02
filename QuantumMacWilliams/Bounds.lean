@@ -101,8 +101,9 @@ lemma term_bounds (P E : Matrix ι ι ℂ) (hP : IsStarProjection P) :
 
 variable {D n : ℕ} [NeZero D]
 
-/-- **Rains, Theorem 16**, summed over the supports of weight `d`. For the orthogonal projector `P` onto a quantum code of dimension
-`K = tr P`, `0 ≤ A_d(P, P) ≤ K B_d(P, P)` for every `d`, in the order of `ℂ`. -/
+/-- **Rains, Theorem 16**, summed over the supports of weight `d`. For the orthogonal projector
+`P` onto a quantum code of dimension `K = tr P`, `0 ≤ A_d(P, P) ≤ K B_d(P, P)` for every `d`,
+in the order of `ℂ`. -/
 theorem enumA_nonneg_and_le (P : Matrix (Config D n) (Config D n) ℂ) (hP : IsStarProjection P)
     (d : ℕ) : 0 ≤ enumA P P d ∧ enumA P P d ≤ P.trace * enumB P P d := by
   set s := Finset.univ.filter (fun e : ErrorLabel D n => weight e = d)
