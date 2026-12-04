@@ -60,8 +60,11 @@ def rand_op(N): return rng.normal(size=(N,N))+1j*rng.normal(size=(N,N))
 worst = 0.0
 def chk(name, a, b):
     global worst
-    err = abs(a-b)/(1+abs(a)+abs(b)); worst=max(worst,err)
-    if err > 1e-9: print("FAIL", name, a, b); sys.exit(1)
+    err = abs(a-b)/(1+abs(a)+abs(b))
+    # NaN or inf fails: a comparison with NaN is false, so `err > 1e-9` alone would pass it.
+    if not (np.isfinite(a) and np.isfinite(b) and np.isfinite(err)) or err > 1e-9:
+        print("FAIL", name, a, b); sys.exit(1)
+    worst = max(worst, err)
 
 for D, n in [(2,1),(2,2),(2,3),(2,4),(3,1),(3,2),(3,3),(4,2),(5,2)]:
     basis = pauli() if D==2 else weyl(D)

@@ -32,10 +32,10 @@ I read both from their arXiv sources, and the section and theorem numbers here a
 
 I know of no other formal proof of the general identity, in Lean or another proof assistant. The nearest work I found:
 
-- [`cmbant/reasoner`](https://github.com/cmbant/reasoner/blob/020507b001985215722e5e07d90582ff61398248/FormalResearch/NQubit/Shadow/Basic.lean) (4 Nov 2026) proves Rains' shadow inequality for an n-qubit pure state (`shadow_nonneg`), and purity identities for reduced states. It works with one pure qubit state, and has no identity between A and B.
+- [`cmbant/reasoner`](https://github.com/cmbant/reasoner/blob/020507b001985215722e5e07d90582ff61398248/FormalResearch/NQubit/Shadow/Basic.lean) (4 Nov 2026) proves Rains' shadow inequality for an n-qubit pure state (`shadow_nonneg`), and [purity identities for reduced states](https://github.com/cmbant/reasoner/blob/020507b001985215722e5e07d90582ff61398248/FormalResearch/NQubit/Reduced/Purity.lean). It works with one pure qubit state, and has no identity between A and B.
 - [`FawadHa1der/theorem-atlas`](https://github.com/FawadHa1der/theorem-atlas/blob/4583781fb432261a98c4b88e688ce0c6746e649f/CommonGround/Verification/TheoremAtlasQuantumStabilizerLaflammeFiveQubitSingletonNoCloningAndMacWilliamsBridge.lean) (15 Nov 2026) checks the identity for particular codes, such as the five-qubit code.
-- facebookresearch/atlas-lean lists the Shor–Laflamme identity as a planned page of its roadmap, with no Lean proof linked when I last looked (2 Dec 2026).
-- The classical MacWilliams identity is in Lean in TauCeti and in qatlib. The quantum identity doesn't follow from it directly.
+- [`facebookresearch/atlas-lean`](https://github.com/facebookresearch/atlas-lean/blob/878c1b68c6166ab36fbb0f9fd84236d3b2c1f19d/blueprint/roadmap/QuantumInformation/quantum-error-correction/bounds-on-quantum-codes/quantum-macwilliams-identity.md) lists the Shor–Laflamme identity as a planned page of its roadmap, with no Lean proof linked at that commit (4 Dec 2026).
+- The classical MacWilliams identity is in Lean in [TauCeti](https://github.com/TauCetiProject/TauCeti/blob/15a322d8e1ac9657578c0abc731ce496cae099d1/TauCeti/InformationTheory/Coding/MacWilliams/Basic.lean) (`Submodule.natCard_mul_weightEnumerator_euclideanDual`) and in [qatlib](https://github.com/quantum-atlas-ai/qatlib/blob/93adf0b6c772cbd59b1197a7b3b9135548edb82f/Qatlib/Papers/PottsPartEval07/ExactRecovery/MacWilliams.lean) (`macWilliams_weightEnum`). The quantum identity doesn't follow from it directly.
 
 I haven't compiled any of these. This proof is independent of all of them.
 
@@ -73,7 +73,10 @@ lake env lean audit/Axioms.lean
 lake env lean audit/Control.lean
 python3 scripts/check-lean-sources.py
 ruby scripts/validate-formalization.rb
+python3 scripts/validate-schema.py v0.4.schema.json
 ```
+
+`validate-formalization.rb` comes from Palomar's template and checks only the version, the licence, the description and leftover template values. `validate-schema.py` checks `formalization.yaml` against the full published schema, [`v0.4.schema.json`](https://github.com/mathlib-initiative/formalization.yaml/blob/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json), which you download first; it needs `jsonschema` and `PyYAML`. CI runs both.
 
 ## How it was made
 
