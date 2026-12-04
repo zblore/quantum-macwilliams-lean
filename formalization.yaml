@@ -74,10 +74,13 @@ related_formalizations:
   - id: "https://github.com/cmbant/reasoner/blob/020507b001985215722e5e07d90582ff61398248/FormalResearch/NQubit/Shadow/Basic.lean"
     relationship: "independent"
     note: >-
-      FormalResearch.NQubit.Shadow.shadow_nonneg, committed 4 November 2026 (no licence stated);
-      I have not compiled it. Rains' shadow inequality for one n-qubit pure state: the
-      coefficients of the shadow enumerator are non-negative. It has no identity between the A
-      and B enumerators, and no qudits or general operators.
+      FormalResearch.NQubit.Shadow.shadow_nonneg, and cutPuritySum_eq and cutPuritySum_compl in
+      FormalResearch/NQubit/Reduced/Purity.lean, committed 4 November 2026 (no licence stated);
+      I have not compiled it. For one n-qubit pure state: Rains' shadow inequality (the
+      coefficients of the shadow enumerator are non-negative), and purity identities for the
+      reduced states which together amount to the identity in that case, where B equals A,
+      though it is not stated there in that form. It has no B enumerator, no general operators
+      or codes, and no qudits.
   - id: "https://github.com/FawadHa1der/theorem-atlas/blob/4583781fb432261a98c4b88e688ce0c6746e649f/CommonGround/Verification/TheoremAtlasQuantumStabilizerLaflammeFiveQubitSingletonNoCloningAndMacWilliamsBridge.lean"
     relationship: "independent"
     note: >-
