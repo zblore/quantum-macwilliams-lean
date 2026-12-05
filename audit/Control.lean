@@ -19,6 +19,11 @@ Direct checks of the definitions, not using the theorems:
   `X` and `Z`, and `Y = i X Z`, entry by entry. This fixes the convention `XᵃZᵇ` and the phase
   `ω = −1`.
 * `weight_single`: an error acting on one qudit only has weight `1`.
+* `weylSite_unitary` and `weyl_unitary`: for every `D`, each Weyl operator `E` satisfies
+  `E† E = 1`. This pins the general-`D` operators beyond `D = 2`.
+* `isStarProjection_one` and `shor_laflamme_hypotheses`: the hypotheses of
+  `enumA_nonneg_and_le`, `pauliEnumA_nonneg_and_le` and `shor_laflamme` can be met, by `P = 1`
+  and by `O₁ = O₂ = 1`, `z = 0`, so those theorems are not vacuous.
 -/
 
 open Matrix
@@ -87,5 +92,42 @@ theorem weight_single (i : Fin n) (c : ZMod D × ZMod D) (hc : c ≠ 0) :
   · subst h
     simp [hc]
   · simp [h]
+
+lemma conj_stdAddChar_mul_self (t : ZMod D) :
+    starRingEnd ℂ (ZMod.stdAddChar t) * ZMod.stdAddChar t = 1 := by
+  rw [← AddChar.map_neg_eq_conj, ← AddChar.map_add_eq_mul, neg_add_cancel,
+    AddChar.map_zero_eq_one]
+
+theorem weylSite_unitary (c : ZMod D × ZMod D) : (weylSite c)ᴴ * weylSite c = 1 := by
+  ext p q
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, weylSite, Matrix.one_apply]
+  rw [Finset.sum_eq_single (p + c.1)]
+  · by_cases h : p = q
+    · subst h
+      simp [conj_stdAddChar_mul_self]
+    · have h' : p + c.1 ≠ q + c.1 := fun e => h (add_right_cancel e)
+      simp [h, h']
+  · intro u _ hu
+    simp [hu]
+  · simp
+
+theorem weyl_unitary (e : ErrorLabel D n) : (weyl e)ᴴ * weyl e = 1 := by
+  ext p q
+  have hsite : ∀ i, ∑ u : ZMod D, star (weylSite (e i) u (p i)) * weylSite (e i) u (q i) =
+      if p i = q i then 1 else 0 := fun i => by
+    have := congrFun (congrFun (weylSite_unitary (e i)) (p i)) (q i)
+    simpa only [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply] using this
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, weyl, star_prod, Matrix.one_apply,
+    ← Finset.prod_mul_distrib]
+  rw [← Fintype.prod_sum (fun i u => star (weylSite (e i) u (p i)) * weylSite (e i) u (q i))]
+  simp only [hsite, Finset.prod_boole, Finset.mem_univ, true_implies, funext_iff]
+
+theorem isStarProjection_one : IsStarProjection (1 : Matrix (Config D n) (Config D n) ℂ) :=
+  IsStarProjection.one _
+
+theorem shor_laflamme_hypotheses :
+    (1 : Matrix (Config 2 n) (Config 2 n) ℂ).trace * (1 : Matrix (Config 2 n) (Config 2 n) ℂ).trace ≠ 0 ∧
+      ((1 : Matrix (Config 2 n) (Config 2 n) ℂ) * 1).trace ≠ 0 ∧ 1 + 3 * (0 : ℂ) ≠ 0 := by
+  refine ⟨?_, ?_, by norm_num⟩ <;> simp [Matrix.trace_one]
 
 end QuantumMacWilliams

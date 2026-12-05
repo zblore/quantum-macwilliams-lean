@@ -94,13 +94,17 @@ for D, n in [(2,1),(2,2),(2,3),(2,4),(3,1),(3,2),(3,3),(4,2),(5,2)]:
                 subs = [frozenset(T) for r in range(len(S)+1) for T in itertools.combinations(sorted(S),r)]
                 chk("Thm4 A", Ap, D**(-len(S))*sum(AS.get(T,0) for T in subs))
                 chk("Thm4 B", Bp, D**(-len(S))*sum(BS.get(T,0) for T in subs))
-    # Thm 2/16: K B_i >= A_i >= 0 for projector of rank K (random code)
+    # Thm 2/16: K B_i >= A_i >= 0 for projector of rank K (random code).
+    # Explicit checks, not assert, so that `python -O` cannot skip them.
+    def need(ok, *info):
+        if not ok: print("FAIL", *info); sys.exit(1)
     for K in range(1, D**n+1):
         Q,_ = np.linalg.qr(rand_op(D**n)); V = Q[:, :K]; P = V@V.conj().T
         A,B,_,_ = enumerators(P,P,basis,n)
         for i in range(n+1):
-            assert abs(A[i].imag)<1e-9 and abs(B[i].imag)<1e-9
-            assert A[i].real > -1e-9 and K*B[i].real - A[i].real > -1e-9, (D,n,K,i,A[i],B[i])
-        if K==1: assert np.allclose(K*B, A)
+            need(np.isfinite(A[i]) and np.isfinite(B[i]), "Thm16 finite", D, n, K, i, A[i], B[i])
+            need(abs(A[i].imag)<1e-9 and abs(B[i].imag)<1e-9, "Thm16 real", D, n, K, i, A[i], B[i])
+            need(A[i].real > -1e-9 and K*B[i].real - A[i].real > -1e-9, "Thm16", D, n, K, i, A[i], B[i])
+        if K==1: need(np.allclose(K*B, A), "Thm16 K=1", D, n)
     print(f"D={D} n={n} ok")
 print("worst relative error", worst)

@@ -15,7 +15,8 @@ public import Mathlib.Analysis.Complex.Order
 Rains, Theorem 16, summed over the supports of each weight `d` (the form of his Theorem 2, which
 is the qubit case): if `P` is the orthogonal projector onto a quantum code of dimension
 `K = tr P`, then `K B_d(P, P) ≥ A_d(P, P) ≥ 0` for every `d`. The inequalities are in the
-partial order of `ℂ` (`ComplexOrder`), so they also say that both enumerators are real.
+partial order of `ℂ` (`ComplexOrder`), so they also say that `A_d(P, P)` and `K B_d(P, P)` are
+real.
 
 The proof is the Cauchy–Schwarz argument of Shor and Laflamme, error by error. For any matrix `E`,
 put `R = P E† P`. Then `tr(E† P) = tr(P† R)` is the complex conjugate of `tr(E P)`,

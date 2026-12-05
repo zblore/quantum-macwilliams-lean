@@ -11,8 +11,9 @@ project:
     A(x, y) = B((x + (D^2 - 1) y)/D, (x - y)/D) for all complex x, y (Rains 1998, Theorem 18),
     and D^n B(x, y) = A(x + (D^2 - 1) y, x - y). For the orthogonal projector P onto a code of
     dimension K = tr P, 0 <= A_d(P, P) <= K B_d(P, P) in the order of C (Rains, Theorem 16 summed
-    over the supports of weight d; Theorem 2 for qubits with the Pauli enumerators). For qubits with the Hermitian Pauli strings, A(x, y) = B((x + 3y)/2, (x - y)/2) (Rains,
-    Theorem 7), and Shor and Laflamme's normalised identity, their eq. (6). The proof weights
+    over the supports of weight d; Theorem 2 for qubits with the Pauli enumerators). For qubits
+    with the Hermitian Pauli strings, A(x, y) = B((x + 3y)/2, (x - y)/2) (Rains, Theorem 7), and
+    Shor and Laflamme's normalised identity, their eq. (6). The proof weights
     each error by x^(n - wt E) y^(wt E), computes the one-qudit kernel from the completeness of
     the Weyl basis (a character sum over ZMod D), takes the product over the qudits, and shows
     that A and B are the same contraction with its two parameters exchanged; the inequality is
@@ -67,7 +68,8 @@ sources:
       z with 1 + 3z /= 0. The worked two-qubit example of the paper has misprints (alpha_11,
       printed -2 * 2^n, should be +2 * 2^n; alpha_12, printed 2^n, should be -2 * 2^n; their
       eqs. (11)-(13) and eq. (14) are right; and the prefactor of eq. (9) does not match the 2^n
-      of eq. (14)); they do not affect eq. (6) and are not used.
+      of eq. (14)); in the five-qubit example, "k = 2" should be k = 1 (tr P = 2), as its
+      factors 1/16 and 1/8 require. These do not affect eq. (6) and are not used.
     author_endorsement: "not-contacted"
 
 related_formalizations:
@@ -125,7 +127,8 @@ fidelity:
     1 + 3z /= 0, so that the normalised enumerators and the substitution are defined, as in the
     paper; in Lean, where x / 0 = 0, the hypothesis tr(O1 O2) /= 0 could be dropped, and it is
     kept for fidelity. The code inequality is Rains' Theorem 16 summed over the supports of each
-    weight d, not the statement for each support S. Rains' basis-free (partial-trace)
+    weight d, not the statement for each support S, and without its clause that A_S = B_S when
+    K = 1 (its weight-summed version is checked only numerically). Rains' basis-free (partial-trace)
     definitions are not formalized; their agreement with the sums over errors is checked only
     numerically, through his Theorems 4 and 15, in checks/numerical_check.py.
 
@@ -134,11 +137,14 @@ review:
   reviewers:
     - "Zayn Blore"
     - "Claude Opus 5.5 (AI-model review commissioned by the author, 2 December 2026; review of the fixes, 2 December 2026)"
+    - "GPT-6 Astra (AI-model review commissioned by the author, 4 December 2026; reviews of the fixes, 4 and 5 December 2026)"
+    - "Claude Fable 5.2 (AI-model review commissioned by the author, 4 December 2026)"
   notes: >-
     The proof development has no sorry, admit or native_decide; the sorries in Challenge.lean
     are Comparator's placeholders. audit/Axioms.lean enforces with #guard_msgs that all seven
     theorems use only propext, Classical.choice and Quot.sound. audit/Control.lean checks the
-    definitions directly, without the theorems. Lake's comparator was run locally on Windows,
+    definitions directly, without the theorems, and shows that the hypotheses of the code
+    inequalities and of shor_laflamme can be met. Lake's comparator was run locally on Windows,
     unsandboxed (--inadvisably-no-sandbox, with explicit paths to the nanoda and con-ron
     binaries): the statements match and con-ron, nanoda and Lean's kernel accept the proof. An
     unsandboxed run is not the trusted check; Palomar's own sandboxed run is authoritative. An
@@ -154,7 +160,16 @@ review:
     supports; the redundant hypothesis of shor_laflamme is documented; and wording and file-list
     fixes. The same model reviewed those fixes (commit e806a71), repeating the build, audits and
     pp.all comparison for all seven theorems, and found no blocker; its three optional wording
-    and line-length points were then applied. The reviews are not published.
+    and line-length points were then applied. On 4 December 2026 two further AI models reviewed
+    the repository independently, without the earlier reviews: GPT-6 Astra (commit 7515db8) and
+    Claude Fable 5.2 (commit c79c60d). Each rebuilt it, ran the audits, compared Challenge and
+    Solution fully elaborated, checked the statements against both papers and validated this file
+    against the v0.4 schema, and found no blocker. Their findings were fixed in later commits: a
+    NaN guard and explicit checks in the numerical script, a full schema check in CI, pinned
+    links and a corrected description of related work, a third misprint in Shor and Laflamme's
+    examples, the unformalised K = 1 clause of Theorem 16 stated, and new controls. Each fix
+    commit was re-reviewed by GPT-6 Astra, and no Lean statement or definition changed. The
+    reviews are not published.
 
 alignment:
   namespace: "QuantumMacWilliams"

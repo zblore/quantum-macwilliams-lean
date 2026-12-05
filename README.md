@@ -10,7 +10,7 @@ with A(x, y) = Σ_d A_d x^{n−d} y^d and likewise B(x, y). The proof gives:
 
 - **`quantum_macwilliams`** (Rains, Theorem 18): A(x, y) = B((x + (D² − 1)y)/D, (x − y)/D), for all complex x and y.
 - **`quantum_macwilliams_inverse`**: Dⁿ B(x, y) = A(x + (D² − 1)y, x − y).
-- **`enumA_nonneg_and_le`** (Rains, Theorem 16, summed over the supports of each weight d): for the orthogonal projector P onto a code of dimension K = tr P, 0 ≤ A_d(P, P) ≤ K B_d(P, P) for every d. The order is Mathlib's order on ℂ, so this also says both enumerators are real.
+- **`enumA_nonneg_and_le`** (Rains, Theorem 16, summed over the supports of each weight d): for the orthogonal projector P onto a code of dimension K = tr P, 0 ≤ A_d(P, P) ≤ K B_d(P, P) for every d. The order is Mathlib's order on ℂ, so this also says that A_d(P, P) and K B_d(P, P) are real. Rains' further clause, A_S = B_S when K = 1, is not formalised.
 - **`qubit_macwilliams`** (Rains, Theorem 7): for qubits with the 4ⁿ Pauli strings, A(x, y) = B((x + 3y)/2, (x − y)/2). The Pauli strings are Hermitian, so here A_d = Σ tr(E M₁) tr(E M₂) and B_d = Σ tr(E M₁ E M₂).
 - **`pauliEnumA_nonneg_and_le`** (Rains, Theorem 2): the same inequality for qubits, with the Pauli enumerators.
 - **`qubit_macwilliams_inverse`**: 2ⁿ B(x, y) = A(x + 3y, x − y), for the Pauli enumerators.
@@ -26,7 +26,7 @@ Shor and Laflamme proved the qubit identity in 1997, and Rains gave the general 
 I read both from their arXiv sources, and the section and theorem numbers here are those of the arXiv version of Rains' paper (v1): the qubit A and B are defined in its Section 1, the general ones (for any local dimension) in Section 3, and Theorems 16 to 18 are in Section 3. Two notes:
 
 - Rains states Theorem 18 for the enumerators "associated with a quantum code", but his proof uses nothing about the code. Theorem 7 is stated for any two operators, and so is the Lean statement here.
-- The worked two-qubit example in Shor and Laflamme has misprints: α₁₁, printed −2·2ⁿ, should be +2·2ⁿ, and α₁₂, printed 2ⁿ, should be −2·2ⁿ (their eqs. (11)–(13) and the general formula, eq. (14), are right); and the prefactor of their eq. (9) doesn't match the 2ⁿ of eq. (14). None of this affects their eq. (6), which is what `shor_laflamme` states.
+- The worked two-qubit example in Shor and Laflamme has misprints: α₁₁, printed −2·2ⁿ, should be +2·2ⁿ, and α₁₂, printed 2ⁿ, should be −2·2ⁿ (their eqs. (11)–(13) and the general formula, eq. (14), are right); and the prefactor of their eq. (9) doesn't match the 2ⁿ of eq. (14). In their five-qubit example, "k = 2" should be k = 1 (one encoded qubit, tr P = 2), which is what their factors 1/16 and 1/8 use. None of this affects their eq. (6), which is what `shor_laflamme` states.
 
 ## Other formal work
 
@@ -58,7 +58,7 @@ No partial traces are needed. Weight each error by w(E) = x^{n − wt E} y^{wt E
 - `QuantumMacWilliams/Identity.lean`: `quantum_macwilliams` and `quantum_macwilliams_inverse`.
 - `QuantumMacWilliams/Bounds.lean`: `enumA_nonneg_and_le`.
 - `QuantumMacWilliams/Pauli.lean`: `qubit_macwilliams`, `pauliEnumA_nonneg_and_le`, `qubit_macwilliams_inverse` and `shor_laflamme`. `Solution.lean` re-exports all seven.
-- `audit/Axioms.lean` checks that each theorem uses only `propext`, `Classical.choice` and `Quot.sound`. `audit/Control.lean` checks the definitions directly: the label-0 error is the identity, A₀ = tr M₁ tr M₂ and B₀ = tr(M₁M₂), for D = 2 the Weyl labels give X and Z, with Y = iXZ, and an error on one qudit has weight 1.
+- `audit/Axioms.lean` checks that each theorem uses only `propext`, `Classical.choice` and `Quot.sound`. `audit/Control.lean` checks the definitions directly: the label-0 error is the identity, A₀ = tr M₁ tr M₂ and B₀ = tr(M₁M₂), for D = 2 the Weyl labels give X and Z, with Y = iXZ, an error on one qudit has weight 1, and for every D each Weyl operator is unitary. It also shows that the hypotheses of the code inequalities and of `shor_laflamme` can be met (P = 1; O₁ = O₂ = 1, z = 0).
 - `comparator.json` configures Lean's comparator, which checks that `Solution` proves exactly the statements of `Challenge`; `scripts/verify-comparator.sh` runs it, and `.github/workflows/` holds CI and the Palomar preflight.
 - `checks/numerical_check.py`: the floating-point check above.
 

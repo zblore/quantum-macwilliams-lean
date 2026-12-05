@@ -32,9 +32,9 @@ with `A(x, y) = Σ_d A_d x^{n-d} y^d` and likewise `B(x, y)`. The statements:
   all complex `x`, `y`;
 * `quantum_macwilliams_inverse`: `Dⁿ B(x, y) = A(x + (D² − 1) y, x − y)`;
 * `enumA_nonneg_and_le` (Rains, Theorem 16, summed over the supports of weight `d`): for the
-  orthogonal projector `P` onto a code
-  of dimension `K = tr P`, `0 ≤ A_d(P, P) ≤ K B_d(P, P)` for every `d`. The order is Mathlib's
-  `ComplexOrder`, so this also says both enumerators are real;
+  orthogonal projector `P` onto a code of dimension `K = tr P`, `0 ≤ A_d(P, P) ≤ K B_d(P, P)`
+  for every `d`. The order is Mathlib's `ComplexOrder`, so this also says that `A_d(P, P)` and
+  `K B_d(P, P)` are real;
 * `qubit_macwilliams` (Rains, Theorem 7): for qubits with the `4ⁿ` Pauli strings, which are
   Hermitian, `A_d = Σ tr(E M₁) tr(E M₂)`, `B_d = Σ tr(E M₁ E M₂)`, and
   `A(x, y) = B((x + 3y)/2, (x − y)/2)`;
